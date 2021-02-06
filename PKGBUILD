@@ -4,26 +4,25 @@
 
 pkgname=plasma-desktop-primex
 pkgver=5.20.5
-pkgrel=2
+pkgrel=2.1
 pkgdesc='KDE Plasma Desktop'
 arch=(x86_64)
 url='https://kde.org/plasma-desktop/'
 license=(LGPL)
 source=("https://download.kde.org/stable/plasma/$pkgver/plasma-desktop-$pkgver.tar.xz"{,.sig}
         149-5.20.5.patch)
-depends=(polkit-kde-agent libxkbfile kmenuedit systemsettings ksysguard baloo libibus accountsservice
-         fprintd)
+depends=(polkit-kde-agent libxkbfile kmenuedit systemsettings ksysguard baloo libibus accountsservice)
 optdepends=('plasma-nm: Network manager applet'
             'powerdevil: power management, suspend and hibernate support'
             'kscreen: screen management'
             'ibus: kimpanel IBUS support'
             'scim: kimpanel SCIM support'
-            'kaccounts-integration: OpenDesktop integration plugin')
-replaces=(user-manager knetattach)
-provides=(plasma-desktop=$pkgver)
-conflicts=(plasma-desktop)
+            'kaccounts-integration: OpenDesktop integration plugin'
+            'fprintd: for fingerprint support')
+provides=(plasma-desktop=$pkgver user-manager knetattach)
+conflicts=(plasma-desktop user-manager knetattach)
 makedepends=(extra-cmake-modules kdoctools xf86-input-evdev xf86-input-synaptics xf86-input-libinput xorg-server-devel
-             scim kdesignerplugin kaccounts-integration intltool)
+             scim kdesignerplugin kaccounts-integration intltool fprintd)
 groups=(plasma)
 sha256sums=('bd656e93f44fd528bcd2e0e4c79cbc1adb837369f9a27291bcc5dcd9df2787b9'
             'SKIP'
